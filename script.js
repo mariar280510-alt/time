@@ -44,3 +44,23 @@ startBtn.addEventListener('click', () => {
 
     // Запускаємо функцію updateTimer кожну 1000 мілісекунд (1 секунду)
     timerInterval = setInterval(updateTimer, 1000);
+
+                              // Змінюємо стилі кнопок згідно з умовою
+    stopBtn.style.opacity = '0.5';
+    startBtn.style.opacity = '1';
+});
+
+// Подія при натисканні на кнопку "Стоп"
+stopBtn.addEventListener('click', () => {
+    // Якщо таймер і так стоїть на паузі – нічого не робимо
+    if (timerInterval === null) return;
+
+    // Зупиняємо відлік часу
+    clearInterval(timerInterval);
+    timerInterval = null;
+
+    // Змінюємо прозорість кнопок та текст на "Продовжити"
+    startBtn.style.opacity = '0.5';
+    stopBtn.style.opacity = '1';
+    startBtn.textContent = 'Продовжити';
+});
